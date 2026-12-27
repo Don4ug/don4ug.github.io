@@ -77,11 +77,18 @@ window.PORTFOLIO = {
    *    title  — название
    *    file   — имя видеофайла (или youtube: "ссылка")
    *    poster — картинка-обложка
+   *    role   — что делали вы: "Съемка и монтаж" (необязательно, видно под названием)
+   *    main   — поставьте true, чтобы ролик попал в верхний блок «Избранные ролики»
+   *
+   *  Видеофайл должен весить меньше 25 МБ: больше GitHub через браузер не примет.
    *
    *  Пример:
-   *    { title: "Новый ролик", file: "new.mp4", poster: "new.jpg" },
+   *    { title: "Новый ролик", role: "Монтаж", file: "new.mp4", poster: "new.jpg" },
    * ------------------------------------------------------------------ */
   videoworks: [
+    { title: "Андрей Воронин", role: "Съемка и монтаж", main: true, file: "voronin-sootechestvennik.mp4", poster: "voronin-sootechestvennik.jpg" },
+    { title: "Allur: новогодний ролик", role: "Монтаж и генерация мультфильма", main: true, file: "allur-novogodniy.mp4", poster: "allur-novogodniy.jpg" },
+    { title: "Odyssey", role: "Генерация всех кадров и монтаж", main: true, vertical: false, file: "odyssey.mp4", poster: "odyssey.jpg" },
     { title: "FOTON Aumark S80", file: "foton-aumark-s80.mp4", poster: "foton-aumark-s80.jpg" },
     { title: "FOTON Reels", file: "foton-reels.mp4", poster: "foton-reels.jpg" },
     { title: "Биобор: Зерде", file: "biobor-zerde.mp4", poster: "biobor-zerde.jpg" },

@@ -109,7 +109,8 @@
       file,
       poster: id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : asset('video', v.poster),
       title: str(v.title),
-      place: str(v.place),
+      place: str(v.role) || str(v.place),
+      main: v.main === true,
       vertical: vertical || /\/shorts\//i.test(str(v.youtube)),
     };
   }
@@ -174,18 +175,19 @@
   function renderTalks() {
     const featured = $('#talks-featured');
     const grid = $('#talks-list');
-    list('videos').map(normVideo).filter(Boolean).forEach((v, i) => {
+    list('videos').map((v) => normVideo(v)).filter(Boolean).forEach((v, i) => {
       (i === 0 ? featured : grid).appendChild(videoCard(v, i === 0, i));
     });
   }
 
   /* ---------- Медиапроекты ---------- */
 
-  // Видеоработы (ролики, рилс) — сеткой в начале раздела «Медиапроекты»
+  // Видеоработы: с пометкой main: true — крупно в начале раздела, остальные — сеткой ниже
   function renderVideoworks() {
-    const root = $('#media-videos');
+    const main = $('#media-main');
+    const grid = $('#media-videos');
     list('videoworks').map((v) => normVideo(v, true)).filter(Boolean).forEach((v, i) => {
-      root.appendChild(videoCard(v, false, i));
+      (v.main && main ? main : grid).appendChild(videoCard(v, false, i));
     });
   }
 
@@ -441,7 +443,7 @@
     }
 
     // Подзаголовки внутри разделов видны, только если под ними что-то есть
-    [['#diplomas-title', '#diplomas-list'], ['#media-links-title', '#media-list'], ['#media-videos-title', '#media-videos']]
+    [['#diplomas-title', '#diplomas-list'], ['#media-main-title', '#media-main'], ['#media-links-title', '#media-list'], ['#media-videos-title', '#media-videos']]
       .forEach(([title, listSel]) => {
         const t = $(title);
         if (t) t.hidden = !$(`${listSel} .item`);

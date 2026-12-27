@@ -620,6 +620,7 @@ html:not(.js) .circled svg { animation: draw 1.3s 0.5s var(--ease) forwards; }
   background: var(--accent);
   box-shadow: 0 0 16px rgba(215, 255, 60, 0.7);
 }
+.reels-main:not(:empty) + .subhead,
 .works:not(:empty) + .subhead,
 .awards:not(:empty) + .subhead { margin-top: 56px; }
 
@@ -950,6 +951,21 @@ html:not(.js) .circled svg { animation: draw 1.3s 0.5s var(--ease) forwards; }
 .video-card__title { font-size: 1.0625rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
 .video-card--big .video-card__title { font-family: var(--font-display); font-size: clamp(1.1rem, 4vw, 1.6rem); text-transform: uppercase; }
 .video-card__meta { margin-top: 4px; color: var(--muted); font-size: 0.9375rem; font-weight: 600; }
+
+/* Избранные ролики: вертикальные и горизонтальные в одном ряду одинаковой высоты.
+   Ширина карточек пропорциональна формату кадра: 9/16 и 16/9 */
+.reels-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 12px;
+}
+.reels-main .video-card { flex: 9 1 130px; min-width: 0; max-width: 300px; }
+.reels-main .video-card:not(.is-vertical) { flex: 28.44 1 411px; max-width: none; }
+.reels-main .video-card.is-vertical .video-card__frame { width: 100%; }
+/* Кнопка в углу, чтобы не закрывать лица на обложках */
+.reels-main .play { left: auto; right: 12px; top: auto; bottom: 12px; width: 50px; height: 50px; margin: 0; }
+.reels-main .play::before { margin: -8px 0 0 -5px; border-width: 8px 0 8px 13px; }
+@media (min-width: 768px) { .reels-main { gap: 28px 20px; } }
 
 /* Видеоработы: вертикальные ролики сеткой */
 .reels {
